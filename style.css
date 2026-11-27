@@ -1,0 +1,1129 @@
+/* ==========================================================================
+   PROFESSIONAL MAROON & OFF-WHITE BENGALI WEDDING INVITATION
+   1st Page: Ram Mandir Gate Opening (Tap to Open) + wedding_song.mp4 Playback
+   2nd Page: Maroon & Off-White Palette, Bride/Groom Photos, 3-Card Timeline & VFX
+   ========================================================================== */
+
+:root {
+    --maroon-deep: #3B0711;
+    --maroon-primary: #5E0B1A;
+    --maroon-rich: #7A1224;
+    --offwhite-bg: #FAF6F0;
+    --offwhite-card: #FFFDF9;
+    --offwhite-soft: #F3ECE1;
+    --gold-bright: #F4D06F;
+    --gold-primary: #C59B27;
+    --gold-dark: #8F6B12;
+    --text-dark: #2B0910;
+    --text-muted: #5E3B40;
+    --shadow-royal: 0 18px 50px rgba(59, 7, 17, 0.35), 0 0 28px rgba(197, 155, 39, 0.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Hind Siliguri', 'Tiro Bangla', sans-serif;
+    background-color: var(--maroon-deep);
+    background-image:
+        radial-gradient(circle at 18% 18%, rgba(197, 155, 39, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(197, 155, 39, 0.14) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 10px);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body.locked-scroll {
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* ==========================================================================
+   VFX: FLOATING PETALS & GOLDEN SPARKLES
+   ========================================================================== */
+#petals-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    border-radius: 150% 0 150% 0;
+    opacity: 0.85;
+    animation: fall linear infinite;
+}
+
+.sparkle-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFDF5 0%, #F4D06F 60%, transparent 100%);
+    box-shadow: 0 0 8px #F4D06F;
+    animation: twinkleFloat ease-in-out infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0px);
+        opacity: 0;
+    }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.75; }
+    100% {
+        transform: translateY(110vh) rotate(360deg) translateX(35px);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkleFloat {
+    0%, 100% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0.2;
+    }
+    50% {
+        transform: translateY(-28px) scale(1.25);
+        opacity: 0.95;
+    }
+}
+
+/* ==========================================================================
+   1ST PAGE: RAM MANDIR GATE & TAP-TO-OPEN ENTER TEMPLE ANIMATION
+   ========================================================================== */
+.temple-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1400px;
+    background: #2B040B;
+    cursor: pointer;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.temple-scene.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.temple-sky-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 35%, #FF9E2C 0%, #9E2A0E 38%, #5E0B1A 75%, #2B040B 100%);
+    z-index: 1;
+}
+
+.divine-sunburst {
+    position: absolute;
+    top: 32%;
+    left: 50%;
+    width: 140vmax;
+    height: 140vmax;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 224, 130, 0.14) 0deg 10deg,
+        transparent 10deg 20deg
+    );
+    animation: rotateRays 45s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateRays {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.temple-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transform-origin: 50% 62%;
+    transition: transform 2.2s cubic-bezier(0.55, 0.05, 0.68, 0.19), opacity 1.6s ease;
+}
+
+.temple-scene.entering .temple-stage {
+    transform: scale(3.4);
+}
+
+.mandir-architecture {
+    position: relative;
+    width: min(960px, 100vw);
+    height: 100vh;
+    max-height: 820px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.mandir-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.65));
+}
+
+.hanging-bell {
+    position: absolute;
+    top: 36%;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    transform-origin: top center;
+    animation: swingBell 3.2s ease-in-out infinite;
+    z-index: 5;
+}
+
+.bell-left { left: 26%; }
+.bell-right { right: 26%; animation-delay: 1.6s; }
+
+@keyframes swingBell {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+}
+
+/* 3D Swinging Temple Entrance Doors */
+.temple-doorway {
+    position: absolute;
+    bottom: 8.3%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 31.2%;
+    height: 52.5%;
+    perspective: 1100px;
+    display: flex;
+    z-index: 4;
+}
+
+.temple-door {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(180deg, #6B141A 0%, #4A0910 50%, #36050A 100%);
+    border: 2.5px solid #D4AF37;
+    box-shadow: inset 0 0 24px rgba(212, 175, 55, 0.35), 0 8px 25px rgba(0, 0, 0, 0.7);
+    transition: transform 1.45s cubic-bezier(0.65, 0, 0.35, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.door-left {
+    transform-origin: left center;
+    border-top-left-radius: 90px;
+}
+
+.door-right {
+    transform-origin: right center;
+    border-top-right-radius: 90px;
+}
+
+.temple-scene.doors-open .door-left {
+    transform: rotateY(-118deg);
+}
+
+.temple-scene.doors-open .door-right {
+    transform: rotateY(118deg);
+}
+
+.door-frame {
+    width: 82%;
+    height: 88%;
+    border: 1.5px solid rgba(244, 208, 111, 0.7);
+    border-radius: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.16), transparent 70%);
+}
+
+.door-mandala {
+    width: clamp(32px, 4.5vw, 52px);
+    height: clamp(32px, 4.5vw, 52px);
+    border-radius: 50%;
+    border: 2px solid #F4D06F;
+    background: radial-gradient(circle, #D4AF37, #8F6510);
+    color: #3E0610;
+    font-weight: 900;
+    font-size: clamp(1rem, 1.8vw, 1.45rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(244, 208, 111, 0.6);
+}
+
+.door-handle {
+    position: absolute;
+    top: 56%;
+    width: 10px;
+    height: 22px;
+    border-radius: 999px;
+    background: #F4D06F;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.door-left .door-handle { right: 8px; }
+.door-right .door-handle { left: 8px; }
+
+/* Tap-to-Open Entry Prompt Card over Temple Gate */
+.temple-entry-prompt {
+    position: absolute;
+    bottom: 11%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(59, 7, 17, 0.94), rgba(94, 11, 26, 0.95));
+    border: 2px solid var(--gold-primary);
+    border-radius: 20px;
+    padding: 20px 28px;
+    width: min(90vw, 430px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(244, 208, 111, 0.3);
+    backdrop-filter: blur(6px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.temple-scene.doors-open .temple-entry-prompt {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.85);
+    pointer-events: none;
+}
+
+.entry-couple-title {
+    font-family: 'Galada', cursive;
+    font-size: clamp(2rem, 5.2vw, 2.6rem);
+    color: var(--offwhite-card);
+    line-height: 1.25;
+    text-shadow: 0 2px 10px rgba(197, 155, 39, 0.45);
+}
+
+.entry-couple-title span {
+    color: var(--gold-bright);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+}
+
+.entry-subtitle {
+    font-size: 0.98rem;
+    color: var(--offwhite-soft);
+    margin-bottom: 14px;
+}
+
+.enter-temple-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--offwhite-card) 0%, #F4E6CC 100%);
+    color: var(--maroon-primary);
+    border: 2px solid var(--gold-primary);
+    border-radius: 999px;
+    padding: 11px 24px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    animation: pulseTempleBtn 2s infinite;
+    transition: transform 0.25s ease;
+}
+
+.enter-temple-btn:hover {
+    transform: scale(1.05);
+}
+
+@keyframes pulseTempleBtn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(250, 246, 240, 0.65); }
+    50% { box-shadow: 0 0 0 12px rgba(250, 246, 240, 0); }
+}
+
+.divine-light-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: radial-gradient(circle, #FFFDF9 0%, #FAF6F0 50%, #F4D06F 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.85s ease;
+}
+
+.temple-scene.entering .divine-light-flash {
+    opacity: 1;
+    transition-delay: 1.15s;
+}
+
+/* ==========================================================================
+   2ND PAGE: PROFESSIONAL MAROON & OFF-WHITE WEDDING CARD
+   ========================================================================== */
+.card-wrapper {
+    max-width: 880px;
+    margin: 34px auto;
+    padding: 0 16px;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.card-wrapper.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.royal-frame {
+    position: relative;
+    background: linear-gradient(180deg, var(--offwhite-card) 0%, var(--offwhite-bg) 55%, var(--offwhite-soft) 100%);
+    border: 3px solid var(--gold-primary);
+    border-radius: 22px;
+    padding: 56px 40px 48px;
+    box-shadow: var(--shadow-royal);
+    overflow: hidden;
+}
+
+.royal-frame::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1.5px solid rgba(94, 11, 26, 0.25);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.royal-frame::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 540px;
+    height: 540px;
+    transform: translate(-50%, -50%);
+    background-image: radial-gradient(circle, rgba(94, 11, 26, 0.04) 2px, transparent 2px);
+    background-size: 24px 24px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.royal-frame > section,
+.royal-frame > footer,
+.royal-frame > .ornate-separator {
+    position: relative;
+    z-index: 2;
+}
+
+.corner-ornament {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.top-left { top: 14px; left: 14px; }
+.top-right { top: 14px; right: 14px; transform: rotate(90deg); }
+.bottom-right { bottom: 14px; right: 14px; transform: rotate(180deg); }
+.bottom-left { bottom: 14px; left: 14px; transform: rotate(270deg); }
+
+/* ==========================================================================
+   HERO SECTION & MANTRA
+   ========================================================================== */
+.hero-section {
+    text-align: center;
+}
+
+.crest-emblem {
+    max-width: 210px;
+    margin: 0 auto 4px;
+}
+
+.mandala-top-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 3px 6px rgba(143, 107, 18, 0.2));
+}
+
+.auspicious-header {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--maroon-primary);
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+.sub-banner {
+    display: inline-block;
+    background: var(--maroon-primary);
+    color: var(--offwhite-card);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 999px;
+    padding: 6px 30px;
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(94, 11, 26, 0.2);
+}
+
+.mantra-box {
+    background: var(--offwhite-card);
+    border-top: 1.5px solid var(--gold-primary);
+    border-bottom: 1.5px solid var(--gold-primary);
+    padding: 14px 20px;
+    max-width: 600px;
+    margin: 0 auto 28px;
+    border-radius: 12px;
+}
+
+.invocation-verse {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--maroon-primary);
+    line-height: 1.5;
+}
+
+.verse-sub {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   COUPLE SHOWCASE WITH BRIDE & GROOM PHOTO FRAMES
+   ========================================================================== */
+.couple-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin: 24px 0 32px;
+    flex-wrap: wrap;
+}
+
+.person-card {
+    flex: 1 1 260px;
+    background: var(--offwhite-card);
+    border: 1.5px solid rgba(94, 11, 26, 0.25);
+    border-top: 4px solid var(--maroon-primary);
+    border-radius: 18px;
+    padding: 24px 18px 22px;
+    box-shadow: 0 10px 28px rgba(94, 11, 26, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.person-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(94, 11, 26, 0.14);
+}
+
+/* Circular Royal Photo Frame with Rotating Gold Halo VFX */
+.photo-frame-wrapper {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--maroon-primary), var(--gold-primary), var(--maroon-rich));
+    box-shadow: 0 8px 22px rgba(94, 11, 26, 0.22);
+}
+
+.photo-halo {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--gold-primary);
+    animation: spinHalo 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes spinHalo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.couple-photo,
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--offwhite-card);
+    background: var(--offwhite-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.portrait-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.photo-upload-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--maroon-primary);
+    color: var(--offwhite-card);
+    border: 1.5px solid var(--gold-primary);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.photo-upload-badge:hover {
+    transform: scale(1.12);
+}
+
+.role-badge {
+    display: inline-block;
+    background: var(--offwhite-soft);
+    color: var(--maroon-primary);
+    border: 1px solid var(--maroon-primary);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 2px 16px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.person-name {
+    font-family: 'Galada', cursive;
+    font-size: 2.3rem;
+    font-weight: 400;
+    color: var(--maroon-primary);
+    line-height: 1.28;
+}
+
+.person-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--gold-dark);
+    margin-top: 2px;
+}
+
+.union-ornament {
+    flex: 0 0 auto;
+}
+
+.ring-circle {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--maroon-rich), var(--maroon-deep));
+    border: 2px solid var(--gold-primary);
+    color: var(--offwhite-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Tiro Bangla', serif;
+    font-size: 0.8rem;
+    line-height: 1.1;
+    box-shadow: 0 6px 18px rgba(59, 7, 17, 0.25);
+}
+
+.heart-amp {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+}
+
+/* Primary Date Highlight Banner */
+.date-banner {
+    background: linear-gradient(135deg, var(--maroon-primary) 0%, var(--maroon-deep) 100%);
+    color: var(--offwhite-card);
+    border: 2px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 22px 24px;
+    max-width: 540px;
+    margin: 0 auto;
+    box-shadow: 0 10px 28px rgba(59, 7, 17, 0.25);
+}
+
+.date-divider {
+    height: 1px;
+    width: 60%;
+    margin: 6px auto;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.date-title {
+    font-size: 0.92rem;
+    letter-spacing: 1.2px;
+    color: var(--gold-bright);
+    margin-bottom: 4px;
+}
+
+.date-english {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.date-bengali {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.25rem;
+    color: var(--gold-bright);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   COUNTDOWN SECTION
+   ========================================================================== */
+.countdown-section {
+    text-align: center;
+    margin-top: 38px;
+}
+
+.section-heading {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.75rem;
+    color: var(--maroon-primary);
+    margin-bottom: 2px;
+}
+
+.section-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--gold-dark);
+    margin-bottom: 20px;
+}
+
+.countdown-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: var(--offwhite-card);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 14px;
+    min-width: 86px;
+    padding: 14px 10px;
+    box-shadow: 0 6px 16px rgba(94, 11, 26, 0.08);
+}
+
+.time-val {
+    display: block;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--maroon-primary);
+    line-height: 1.1;
+}
+
+.time-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.time-sep {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+}
+
+.countdown-status {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--maroon-rich);
+}
+
+/* ==========================================================================
+   ORNATE SEPARATOR
+   ========================================================================== */
+.ornate-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 34px 0;
+    color: var(--gold-dark);
+    font-size: 1.1rem;
+}
+
+.ornate-separator::before,
+.ornate-separator::after {
+    content: "";
+    flex: 1;
+    max-width: 160px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+/* ==========================================================================
+   THREE-CARD CEREMONY TIMELINE WITH VFX SHIMMER & 3D TILT
+   ========================================================================== */
+.events-section {
+    text-align: center;
+}
+
+.three-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.ceremony-card {
+    position: relative;
+    background: var(--offwhite-card);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 18px;
+    padding: 28px 16px 22px;
+    box-shadow: 0 10px 24px rgba(94, 11, 26, 0.08);
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ceremony-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(94, 11, 26, 0.16);
+}
+
+/* Subtle Gold Light Sweep VFX across each card */
+.card-shimmer {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(244, 208, 111, 0.22) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    animation: cardShimmerSweep 5.5s infinite;
+    pointer-events: none;
+}
+
+.ceremony-card:nth-child(2) .card-shimmer { animation-delay: 1.6s; }
+.ceremony-card:nth-child(3) .card-shimmer { animation-delay: 3.2s; }
+
+@keyframes cardShimmerSweep {
+    0%, 60% { left: -120%; }
+    100% { left: 160%; }
+}
+
+.card-top-badge {
+    display: inline-block;
+    background: var(--offwhite-soft);
+    color: var(--maroon-primary);
+    border: 1px solid rgba(94, 11, 26, 0.25);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.featured-event {
+    background: linear-gradient(180deg, var(--maroon-primary) 0%, var(--maroon-deep) 100%);
+    color: var(--offwhite-card);
+    border: 2px solid var(--gold-primary);
+}
+
+.featured-ribbon {
+    display: inline-block;
+    background: var(--gold-bright);
+    color: var(--maroon-deep);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.event-icon {
+    font-size: 1.95rem;
+    margin-bottom: 8px;
+}
+
+.event-title {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.38rem;
+    color: var(--maroon-primary);
+}
+
+.featured-event .event-title {
+    color: #FFFFFF;
+}
+
+.event-en-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--gold-dark);
+    margin-bottom: 12px;
+}
+
+.featured-event .event-en-title {
+    color: var(--gold-bright);
+}
+
+.event-meta {
+    background: var(--offwhite-bg);
+    border: 1px solid rgba(197, 155, 39, 0.35);
+    border-radius: 12px;
+    padding: 10px 10px;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-dark);
+}
+
+.featured-event .event-meta {
+    background: rgba(255, 253, 249, 0.1);
+    border-color: rgba(244, 208, 111, 0.35);
+    color: var(--offwhite-card);
+}
+
+.event-date-bn {
+    color: var(--maroon-rich);
+    font-weight: 600;
+}
+
+.featured-event .event-date-bn {
+    color: var(--gold-bright);
+}
+
+.event-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.featured-event .event-desc {
+    color: var(--offwhite-soft);
+}
+
+/* ==========================================================================
+   VENUE SECTION
+   ========================================================================== */
+.venue-section {
+    text-align: center;
+}
+
+.venue-card {
+    background: var(--offwhite-card);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 18px;
+    padding: 28px 24px;
+    max-width: 580px;
+    margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(94, 11, 26, 0.08);
+}
+
+.venue-pin {
+    font-size: 2.1rem;
+    margin-bottom: 6px;
+}
+
+.venue-title {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.5rem;
+    color: var(--maroon-primary);
+    margin-bottom: 8px;
+}
+
+.venue-address {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.venue-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gold-btn,
+.maroon-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.gold-btn {
+    background: linear-gradient(135deg, var(--maroon-primary), var(--maroon-deep));
+    color: var(--offwhite-card);
+    border: 1.5px solid var(--gold-primary);
+    box-shadow: 0 4px 14px rgba(94, 11, 26, 0.25);
+}
+
+.gold-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(94, 11, 26, 0.35);
+}
+
+.maroon-outline-btn {
+    background: var(--offwhite-bg);
+    color: var(--maroon-primary);
+    border: 1.5px solid var(--maroon-primary);
+}
+
+.maroon-outline-btn:hover {
+    background: var(--maroon-primary);
+    color: var(--offwhite-card);
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.card-footer {
+    text-align: center;
+    margin-top: 38px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--gold-primary);
+}
+
+.footer-note {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.08rem;
+    color: var(--text-dark);
+    max-width: 520px;
+    margin: 0 auto 14px;
+    line-height: 1.6;
+}
+
+.footer-monogram {
+    font-family: 'Galada', cursive;
+    font-size: 1.8rem;
+    color: var(--maroon-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.monogram-heart {
+    color: var(--gold-dark);
+    font-size: 1.3rem;
+}
+
+.footer-date-stamp {
+    font-size: 0.88rem;
+    color: var(--gold-dark);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATION
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE TWEAKS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .three-cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .royal-frame {
+        padding: 44px 18px 36px;
+    }
+
+    .corner-ornament {
+        width: 58px;
+        height: 58px;
+    }
+
+    .person-name {
+        font-size: 2rem;
+    }
+
+    .date-english {
+        font-size: 1.35rem;
+    }
+
+    .time-box {
+        min-width: 68px;
+        padding: 10px 6px;
+    }
+
+    .time-val {
+        font-size: 1.5rem;
+    }
+
+    .time-sep {
+        display: none;
+    }
+
+    .temple-doorway {
+        width: 44%;
+    }
+}

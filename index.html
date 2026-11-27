@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ বিবাহ - মিতা ও রাজ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Wedding Song ("wedding_song.mp4" ONLY - plays on 1st page tap) -->
+    <video id="wedding-bg-song" preload="auto" loop playsinline style="display:none;">
+        <source src="wedding_song.mp4" type="video/mp4">
+    </video>
+
+    <!-- Floating Golden Marigold & Rose Petals + Sparkle VFX Container -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         1ST PAGE: RAM MANDIR GRAND GATE & TAP-TO-OPEN ENTER TEMPLE ANIMATION
+         ===================================================================== -->
+    <div id="temple-entry-scene" class="temple-scene" role="button" tabindex="0" aria-label="Tap to open temple gate and enter">
+        <!-- Royal Maroon & Saffron Sky Backdrop with Sunburst Rays -->
+        <div class="temple-sky-bg">
+            <div class="divine-sunburst"></div>
+            <div class="vfx-embers" id="vfx-embers"></div>
+        </div>
+
+        <!-- 3D Perspective Stage that zooms forward as you enter the temple -->
+        <div class="temple-stage" id="temple-stage">
+            <!-- Grand Ram Mandir Nagara Style Architecture (No text on temple) -->
+            <div class="mandir-architecture">
+                <svg viewBox="0 0 900 720" preserveAspectRatio="xMidYMax slice" class="mandir-svg" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="sandstoneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#F7D59C"/>
+                            <stop offset="50%" stop-color="#E5A95C"/>
+                            <stop offset="100%" stop-color="#B87333"/>
+                        </linearGradient>
+                        <linearGradient id="sandstoneDark" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#9A5822"/>
+                            <stop offset="50%" stop-color="#D18E45"/>
+                            <stop offset="100%" stop-color="#8A4B19"/>
+                        </linearGradient>
+                        <linearGradient id="goldShikhar" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF0A8"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#8F6510"/>
+                        </linearGradient>
+                        <radialGradient id="sanctumGlow" cx="50%" cy="55%" r="50%">
+                            <stop offset="0%" stop-color="#FFFDF5"/>
+                            <stop offset="45%" stop-color="#FFD166"/>
+                            <stop offset="85%" stop-color="#7A1224"/>
+                            <stop offset="100%" stop-color="#3E0610"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Saffron Dhwaja (Temple Flag) at the Peak -->
+                    <line x1="450" y1="12" x2="450" y2="58" stroke="#FFF0A8" stroke-width="3.5"/>
+                    <path d="M450 14 L515 26 L450 38 Z" fill="#FF6B00" stroke="#FFD700" stroke-width="1.5"/>
+                    <circle cx="450" cy="58" r="7" fill="url(#goldShikhar)"/>
+
+                    <!-- Main Ram Mandir Nagara Shikhar (Grand Spire) -->
+                    <path d="M350 210 Q385 110 450 62 Q515 110 550 210 Z" fill="url(#sandstoneGrad)" stroke="#7A4114" stroke-width="2"/>
+                    <path d="M368 175 Q450 165 532 175" stroke="#8F4F19" stroke-width="3" fill="none"/>
+                    <path d="M385 142 Q450 134 515 142" stroke="#8F4F19" stroke-width="3" fill="none"/>
+                    <path d="M405 112 Q450 105 495 112" stroke="#8F4F19" stroke-width="2.5" fill="none"/>
+                    <path d="M425 85 Q450 80 475 85" stroke="#8F4F19" stroke-width="2" fill="none"/>
+                    <!-- Central Chaitya Arch Medallion on Shikhar -->
+                    <path d="M418 205 C418 155, 482 155, 482 205 Z" fill="#5E0B1A" stroke="#D4AF37" stroke-width="2.5"/>
+                    <circle cx="450" cy="182" r="10" fill="url(#goldShikhar)"/>
+
+                    <!-- Side Mandapa Domes (Left & Right) -->
+                    <path d="M170 250 Q235 165 300 250 Z" fill="url(#sandstoneDark)" stroke="#7A4114" stroke-width="2"/>
+                    <circle cx="235" cy="186" r="5" fill="url(#goldShikhar)"/>
+                    <path d="M600 250 Q665 165 730 250 Z" fill="url(#sandstoneDark)" stroke="#7A4114" stroke-width="2"/>
+                    <circle cx="665" cy="186" r="5" fill="url(#goldShikhar)"/>
+
+                    <!-- Upper Temple Cornice / Chajja (Clean Carved Frieze - No Text) -->
+                    <rect x="120" y="210" width="660" height="22" rx="4" fill="url(#sandstoneGrad)" stroke="#6B3710" stroke-width="2"/>
+                    <rect x="100" y="232" width="700" height="18" rx="3" fill="#5E0B1A" stroke="#D4AF37" stroke-width="1.5"/>
+                    <line x1="120" y1="241" x2="780" y2="241" stroke="#F4D06F" stroke-width="1.5" stroke-dasharray="10 8"/>
+
+                    <!-- Temple Outer Structure Facade -->
+                    <rect x="135" y="250" width="630" height="410" fill="url(#sandstoneDark)"/>
+
+                    <!-- Carved Left Pillars -->
+                    <rect x="155" y="250" width="44" height="410" fill="url(#sandstoneGrad)" stroke="#6B3710" stroke-width="2"/>
+                    <rect x="235" y="250" width="48" height="410" fill="url(#sandstoneGrad)" stroke="#6B3710" stroke-width="2"/>
+
+                    <!-- Carved Right Pillars -->
+                    <rect x="617" y="250" width="48" height="410" fill="url(#sandstoneGrad)" stroke="#6B3710" stroke-width="2"/>
+                    <rect x="701" y="250" width="44" height="410" fill="url(#sandstoneGrad)" stroke="#6B3710" stroke-width="2"/>
+
+                    <!-- Inner Garbhagriha (Sanctum Sanctorum) Glowing Backdrop behind Doors -->
+                    <rect x="305" y="275" width="290" height="385" fill="url(#sanctumGlow)"/>
+                    <path d="M320 660 L320 385 Q450 285 580 385 L580 660" fill="none" stroke="#FFF8EB" stroke-width="4" opacity="0.9"/>
+
+                    <!-- Hanging Temple Bells inside Sanctum -->
+                    <line x1="375" y1="335" x2="375" y2="395" stroke="#FFD700" stroke-width="2"/>
+                    <path d="M365 395 L385 395 L390 412 L360 412 Z" fill="url(#goldShikhar)"/>
+                    <line x1="525" y1="335" x2="525" y2="395" stroke="#FFD700" stroke-width="2"/>
+                    <path d="M515 395 L535 395 L540 412 L510 412 Z" fill="url(#goldShikhar)"/>
+
+                    <!-- Grand Scalloped Temple Entrance Archway Frame -->
+                    <path d="M283 660 L283 250 L617 250 L617 660 L590 660 L590 365 Q450 265 310 365 L310 660 Z" fill="url(#sandstoneGrad)" stroke="#5E2E0C" stroke-width="2.5"/>
+                    <path d="M310 660 L310 365 Q450 265 590 365 L590 660" fill="none" stroke="#D4AF37" stroke-width="4"/>
+
+                    <!-- Temple Steps (Sopana) at Bottom -->
+                    <rect x="240" y="660" width="420" height="18" fill="#E5A95C" stroke="#6B3710" stroke-width="1.5"/>
+                    <rect x="200" y="678" width="500" height="20" fill="#D18E45" stroke="#6B3710" stroke-width="1.5"/>
+                    <rect x="160" y="698" width="580" height="22" fill="#B87333" stroke="#6B3710" stroke-width="1.5"/>
+                </svg>
+
+                <!-- Swinging Hanging Temple Bells -->
+                <div class="hanging-bell bell-left" aria-hidden="true">🔔</div>
+                <div class="hanging-bell bell-right" aria-hidden="true">🔔</div>
+
+                <!-- 3D Opening Grand Carved Wooden & Gold Temple Doors -->
+                <div class="temple-doorway">
+                    <div class="temple-door door-left" id="door-left">
+                        <div class="door-frame">
+                            <div class="door-mandala">卐</div>
+                            <div class="door-handle"></div>
+                        </div>
+                    </div>
+                    <div class="temple-door door-right" id="door-right">
+                        <div class="door-frame">
+                            <div class="door-mandala">ॐ</div>
+                            <div class="door-handle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tap-to-Open Entry Prompt Card over Temple Gate -->
+            <div class="temple-entry-prompt" id="temple-entry-prompt">
+                <h1 class="entry-couple-title">মিতা <span>&amp;</span> রাজ</h1>
+                <p class="entry-subtitle">শুভ বিবাহের সাদর নিমন্ত্রণ</p>
+                <button id="enter-temple-btn" class="enter-temple-btn" type="button">
+                    <span class="btn-diya">🪔</span>
+                    <span>প্রবেশ করতে ট্যাপ করুন • Tap to Open</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Divine Light Flash Overlay during Temple Entry Zoom -->
+        <div class="divine-light-flash" id="divine-light-flash"></div>
+    </div>
+
+    <!-- =====================================================================
+         2ND PAGE (INSIDE TEMPLE): PROFESSIONAL MAROON & OFF-WHITE WEDDING CARD
+         ===================================================================== -->
+    <main class="card-wrapper" id="main-invitation-card">
+        <div class="royal-frame">
+            <!-- Ornate Corner SVG Flourishes -->
+            <svg class="corner-ornament top-left" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 115V25C5 13.9543 13.9543 5 25 5H115" stroke="#C59B27" stroke-width="2.5"/>
+                <path d="M12 105V30C12 20.0589 20.0589 12 30 12H105" stroke="#C59B27" stroke-width="1"/>
+                <circle cx="22" cy="22" r="5" fill="#C59B27"/>
+                <path d="M22 32C28 32 32 28 32 22C32 28 36 32 42 32C36 32 32 36 32 42C32 36 28 32 22 32Z" fill="#C59B27"/>
+                <path d="M12 55C22 50 28 40 25 28M55 12C50 22 40 28 28 25" stroke="#C59B27" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="corner-ornament top-right" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 115V25C5 13.9543 13.9543 5 25 5H115" stroke="#C59B27" stroke-width="2.5"/>
+                <path d="M12 105V30C12 20.0589 20.0589 12 30 12H105" stroke="#C59B27" stroke-width="1"/>
+                <circle cx="22" cy="22" r="5" fill="#C59B27"/>
+                <path d="M22 32C28 32 32 28 32 22C32 28 36 32 42 32C36 32 32 36 32 42C32 36 28 32 22 32Z" fill="#C59B27"/>
+                <path d="M12 55C22 50 28 40 25 28M55 12C50 22 40 28 28 25" stroke="#C59B27" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="corner-ornament bottom-left" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 115V25C5 13.9543 13.9543 5 25 5H115" stroke="#C59B27" stroke-width="2.5"/>
+                <path d="M12 105V30C12 20.0589 20.0589 12 30 12H105" stroke="#C59B27" stroke-width="1"/>
+                <circle cx="22" cy="22" r="5" fill="#C59B27"/>
+                <path d="M22 32C28 32 32 28 32 22C32 28 36 32 42 32C36 32 32 36 32 42C32 36 28 32 22 32Z" fill="#C59B27"/>
+                <path d="M12 55C22 50 28 40 25 28M55 12C50 22 40 28 28 25" stroke="#C59B27" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="corner-ornament bottom-right" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 115V25C5 13.9543 13.9543 5 25 5H115" stroke="#C59B27" stroke-width="2.5"/>
+                <path d="M12 105V30C12 20.0589 20.0589 12 30 12H105" stroke="#C59B27" stroke-width="1"/>
+                <circle cx="22" cy="22" r="5" fill="#C59B27"/>
+                <path d="M22 32C28 32 32 28 32 22C32 28 36 32 42 32C36 32 32 36 32 42C32 36 28 32 22 32Z" fill="#C59B27"/>
+                <path d="M12 55C22 50 28 40 25 28M55 12C50 22 40 28 28 25" stroke="#C59B27" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+
+            <!-- SECTION 1: HERO / VEDIC MANTRA & BRIDE/GROOM PORTRAITS -->
+            <section class="hero-section reveal">
+                <div class="crest-emblem">
+                    <svg viewBox="0 0 220 90" class="mandala-top-svg" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F6E27A"/>
+                                <stop offset="50%" stop-color="#D4AF37"/>
+                                <stop offset="100%" stop-color="#996515"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Sacred Mangal Ghat (Kalash) Crest -->
+                        <path d="M35 78 Q110 12 185 78" stroke="url(#goldGrad)" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>
+                        <ellipse cx="110" cy="62" rx="14" ry="16" fill="url(#goldGrad)"/>
+                        <rect x="103" y="42" width="14" height="6" rx="2" fill="#F6E27A"/>
+                        <path d="M104 42 C94 32, 88 36, 96 44" fill="#2E6F40"/>
+                        <path d="M116 42 C126 32, 132 36, 124 44" fill="#2E6F40"/>
+                        <path d="M110 40 C104 28, 116 28, 110 40" fill="#2E6F40"/>
+                        <circle cx="110" cy="36" r="6" fill="#8B4513" stroke="#D4AF37" stroke-width="1"/>
+                        <text x="110" y="67" text-anchor="middle" fill="#5A0B18" font-size="13" font-weight="bold">卐</text>
+                    </svg>
+                </div>
+
+                <p class="auspicious-header">|| শ্রী শ্রী প্রজাপতয়ে নমঃ ||</p>
+                <h2 class="sub-banner">শুভ বিবাহের সাদর আমন্ত্রণ</h2>
+
+                <!-- Requested Exact Vedic Mantra -->
+                <div class="mantra-box">
+                    <p class="invocation-verse">“যদিদং হৃদয়ং মম, তদস্তু হৃদয়ং তব”</p>
+                    <p class="verse-sub">দুটি মনের চিরন্তন মিলনের শুভ লগ্নে আপনার সাদর উপস্থিতি ও আশীর্বাদ কামনা করি।</p>
+                </div>
+
+                <!-- Bride & Groom Showcase with Photo Frames + Upload Support -->
+                <div class="couple-showcase">
+                    <!-- Bride Card -->
+                    <div class="person-card bride-card">
+                        <div class="photo-frame-wrapper" title="ছবি পরিবর্তন করতে ক্লিক করুন">
+                            <div class="photo-halo"></div>
+                            <img id="bride-photo-img" src="bride.jpg" alt="পাত্রী - মিতা মন্ডল" class="couple-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <!-- Elegant Bengali Bride Illustrated Fallback if bride.jpg not yet added -->
+                            <div class="photo-placeholder" style="display:none;">
+                                <svg viewBox="0 0 120 120" class="portrait-svg" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="60" cy="60" r="58" fill="#FAF2E6"/>
+                                    <!-- Bengali Mukut & Veil -->
+                                    <path d="M26 70 Q60 14 94 70 L98 115 L22 115 Z" fill="#6B0F1A"/>
+                                    <path d="M38 34 L60 16 L82 34 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <!-- Face -->
+                                    <circle cx="60" cy="54" r="19" fill="#F5CBA7"/>
+                                    <!-- Red Bindi & Sindoor -->
+                                    <circle cx="60" cy="48" r="2.3" fill="#C0392B"/>
+                                    <path d="M58 36 L62 36 L60 43 Z" fill="#C0392B"/>
+                                    <!-- Eyes & Smile -->
+                                    <path d="M51 53 Q54 51 57 53" stroke="#3E0610" stroke-width="1.6" fill="none"/>
+                                    <path d="M63 53 Q66 51 69 53" stroke="#3E0610" stroke-width="1.6" fill="none"/>
+                                    <path d="M55 62 Q60 66 65 62" stroke="#8E1C28" stroke-width="1.6" fill="none"/>
+                                    <!-- Gold Necklace & Banarasi Saree -->
+                                    <path d="M36 86 Q60 100 84 86 L92 118 L28 118 Z" fill="#800F1F"/>
+                                    <path d="M44 76 Q60 88 76 76" stroke="#D4AF37" stroke-width="3" fill="none"/>
+                                </svg>
+                            </div>
+                            <label class="photo-upload-badge" for="bride-photo-input" title="পাত্রীর ছবি যোগ করুন">📷</label>
+                            <input type="file" id="bride-photo-input" accept="image/*" hidden>
+                        </div>
+                        <span class="role-badge">পাত্রী</span>
+                        <h1 class="person-name">মিতা মন্ডল</h1>
+                        <p class="person-en">Parmita Mondal</p>
+                    </div>
+
+                    <div class="union-ornament">
+                        <div class="ring-circle">
+                            <span>শুভ</span>
+                            <span class="heart-amp">&amp;</span>
+                            <span>পরিণয়</span>
+                        </div>
+                    </div>
+
+                    <!-- Groom Card -->
+                    <div class="person-card groom-card">
+                        <div class="photo-frame-wrapper" title="ছবি পরিবর্তন করতে ক্লিক করুন">
+                            <div class="photo-halo"></div>
+                            <img id="groom-photo-img" src="groom.jpg" alt="পাত্র - রাজ ঘোষ" class="couple-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <!-- Elegant Bengali Groom Illustrated Fallback if groom.jpg not yet added -->
+                            <div class="photo-placeholder" style="display:none;">
+                                <svg viewBox="0 0 120 120" class="portrait-svg" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="60" cy="60" r="58" fill="#FAF2E6"/>
+                                    <!-- Bengali Topor -->
+                                    <path d="M42 38 L60 10 L78 38 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <rect x="40" y="35" width="40" height="6" rx="3" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.2"/>
+                                    <!-- Hair & Face -->
+                                    <circle cx="60" cy="56" r="19" fill="#EBB98E"/>
+                                    <path d="M41 52 Q60 36 79 52" fill="#2C1A1D"/>
+                                    <!-- Tilak, Eyes & Smile -->
+                                    <line x1="60" y1="45" x2="60" y2="51" stroke="#C0392B" stroke-width="2"/>
+                                    <circle cx="53" cy="55" r="1.6" fill="#2C1A1D"/>
+                                    <circle cx="67" cy="55" r="1.6" fill="#2C1A1D"/>
+                                    <path d="M55 64 Q60 68 65 64" stroke="#5E0B1A" stroke-width="1.6" fill="none"/>
+                                    <!-- Punjabi & Maroon Jori Shawl -->
+                                    <path d="M30 88 Q60 76 90 88 L96 118 L24 118 Z" fill="#FAF2E6" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <path d="M36 84 L74 118 L56 118 L28 92 Z" fill="#6B0F1A"/>
+                                </svg>
+                            </div>
+                            <label class="photo-upload-badge" for="groom-photo-input" title="পাত্রের ছবি যোগ করুন">📷</label>
+                            <input type="file" id="groom-photo-input" accept="image/*" hidden>
+                        </div>
+                        <span class="role-badge">পাত্র</span>
+                        <h1 class="person-name">রাজ ঘোষ</h1>
+                        <p class="person-en">Raj Ghosh</p>
+                    </div>
+                </div>
+
+                <!-- Primary Date Highlight Banner -->
+                <div class="date-banner">
+                    <div class="date-divider"></div>
+                    <p class="date-title">শুভ বিবাহের তারিখ</p>
+                    <p class="date-english">মঙ্গলবার, ২৬শে জানুয়ারি ২০২৭</p>
+                    <p class="date-bengali">১১ই মাঘ, ১৪৩৩ বঙ্গাব্দ</p>
+                    <div class="date-divider"></div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: LIVE WEDDING COUNTDOWN -->
+            <section class="countdown-section reveal">
+                <h3 class="section-heading">শুভ মুহূর্তের প্রতীক্ষায়</h3>
+                <p class="section-sub">Live Wedding Countdown</p>
+                
+                <div class="countdown-grid" id="countdown-timer">
+                    <div class="time-box">
+                        <span class="time-val" id="days">০০</span>
+                        <span class="time-label">দিন (Days)</span>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-box">
+                        <span class="time-val" id="hours">০০</span>
+                        <span class="time-label">ঘণ্টা (Hours)</span>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-box">
+                        <span class="time-val" id="minutes">০০</span>
+                        <span class="time-label">মিনিট (Mins)</span>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-box">
+                        <span class="time-val" id="seconds">০০</span>
+                        <span class="time-label">সেকেন্ড (Secs)</span>
+                    </div>
+                </div>
+                <p id="countdown-status" class="countdown-status"></p>
+            </section>
+
+            <!-- Ornate Divider -->
+            <div class="ornate-separator">
+                <span>🪔</span><span>❖</span><span>🪔</span>
+            </div>
+
+            <!-- SECTION 3: THREE-CARD CEREMONY TIMELINE -->
+            <section class="events-section reveal">
+                <h3 class="section-heading">মাঙ্গলিক অনুষ্ঠানসূচি</h3>
+                <p class="section-sub">Wedding Celebrations &amp; Rituals</p>
+
+                <div class="three-cards-grid">
+                    <!-- CARD 1: Sangeet & Mehendi (25 January, Evening 7 PM) -->
+                    <article class="ceremony-card vfx-card">
+                        <div class="card-shimmer"></div>
+                        <div class="card-top-badge">অনুষ্ঠান ১</div>
+                        <div class="event-icon">🌿🎶</div>
+                        <h4 class="event-title">সংগীত ও মেহেন্দি</h4>
+                        <p class="event-en-title">Sangeet &amp; Mehendi</p>
+                        <div class="event-meta">
+                            <p class="event-date"><strong>তারিখ:</strong> ২৫শে জানুয়ারি ২০২৭</p>
+                            <p class="event-date-bn">১০ই মাঘ, ১৪৩৩ বঙ্গাব্দ</p>
+                            <p class="event-time"><strong>সময়:</strong> সন্ধ্যা ৭:০০ ঘটিকা (7:00 PM)</p>
+                        </div>
+                        <p class="event-desc">মেহেন্দির রঙ ও সুরের মূর্ছনায় আনন্দমুখর সন্ধ্যা।</p>
+                    </article>
+
+                    <!-- CARD 2: Haldi Ceremony (26 January, Morning 10 AM) -->
+                    <article class="ceremony-card vfx-card">
+                        <div class="card-shimmer"></div>
+                        <div class="card-top-badge">অনুষ্ঠান ২</div>
+                        <div class="event-icon">🌼✨</div>
+                        <h4 class="event-title">শুভ গায়ে হলুদ</h4>
+                        <p class="event-en-title">Haldi Ceremony</p>
+                        <div class="event-meta">
+                            <p class="event-date"><strong>তারিখ:</strong> ২৬শে জানুয়ারি ২০২৭</p>
+                            <p class="event-date-bn">১১ই মাঘ, ১৪৩৩ বঙ্গাব্দ</p>
+                            <p class="event-time"><strong>সময়:</strong> সকাল ১০:০০ ঘটিকা (10:00 AM)</p>
+                        </div>
+                        <p class="event-desc">পবিত্র হলুদ ও মঙ্গল শঙ্খধ্বনিতে শুভ সূচনা।</p>
+                    </article>
+
+                    <!-- CARD 3: Wedding Ceremony (26 January, Evening 7 PM) -->
+                    <article class="ceremony-card featured-event vfx-card">
+                        <div class="card-shimmer"></div>
+                        <div class="featured-ribbon">মূল অনুষ্ঠান</div>
+                        <div class="event-icon">🔥🪷</div>
+                        <h4 class="event-title">শুভ বিবাহ</h4>
+                        <p class="event-en-title">Wedding Ceremony</p>
+                        <div class="event-meta">
+                            <p class="event-date"><strong>তারিখ:</strong> ২৬শে জানুয়ারি ২০২৭</p>
+                            <p class="event-date-bn">১১ই মাঘ, ১৪৩৩ বঙ্গাব্দ</p>
+                            <p class="event-time"><strong>সময়:</strong> সন্ধ্যা ৭:০০ ঘটিকা (7:00 PM)</p>
+                        </div>
+                        <p class="event-desc">বৈদিক মন্ত্রোচ্চারণ ও উলুধ্বনিতে শুভ পরিণয়।</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Ornate Divider -->
+            <div class="ornate-separator">
+                <span>🪔</span><span>❖</span><span>🪔</span>
+            </div>
+
+            <!-- SECTION 4: VENUE DETAILS -->
+            <section class="venue-section reveal">
+                <h3 class="section-heading">বিবাহ বাসর ও স্থান</h3>
+                <p class="section-sub">Venue Details</p>
+
+                <div class="venue-card">
+                    <div class="venue-pin">📍</div>
+                    <h4 class="venue-title">নিজ বাসভবন</h4>
+                    <p class="venue-address">
+                        City - Kolkata
+                    </p>
+                    <div class="venue-actions">
+                         <span>🗺️ গুগল ম্যাপে দেখুন</span>
+                        </a>
+                        
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: BLESSINGS FOOTER -->
+            <footer class="card-footer reveal">
+                <p class="footer-note">
+                    আপনার/আপনাদের সাদর উপস্থিতি ও আশীর্বাদ আমাদের এই শুভ দিনটিকে আরও স্মরণীয় করে তুলবে।
+                </p>
+                <div class="footer-monogram">
+                    <span>মিতা</span>
+                    <span class="monogram-heart">♥</span>
+                    <span>রাজ</span>
+                </div>
+                <p class="footer-date-stamp">২৬.০১.২০২৭ • ১১ মাঘ ১৪৩৩</p>
+            </footer>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
